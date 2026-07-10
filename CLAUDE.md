@@ -44,9 +44,7 @@ Lists of orgs/products/repos are deliberately **not** maintained here — they'd
 
 Structure work (init org/product, integrate a repo, audit) → the **`workspace-manager`** agent — it's the expert for this. Context files (incl. `CLAUDE.local.md`) → the skills `claudemd-author` / `claudemd-actualize`.
 This workspace repo tracks only: this file, org- and product-level `CLAUDE.md` files, `.claude/` assets, and `tools/`. Repository contents are ignored via a per-org block in `.gitignore`:
-When adding an org, copy this block. If a product directory *is itself a git repo* (multi-repo composite), ignore the whole directory instead — its CLAUDE.md is tracked inside that repo.
 
 ## Additional
 
-- `.mcp.json` is tracked and ships with default servers (docker, context7, idea, datadog, atlassian, github, playwright). For tokens prefer env-var references (`${VAR}`); literals are OK only while this repo stays private — never push them to a shared remote.
 - Reminder: RULE #1 above is not optional. Read the CLAUDE.md chain before working.
