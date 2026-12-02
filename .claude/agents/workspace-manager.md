@@ -26,8 +26,8 @@ Interactive mode only when the activation command said so; otherwise task mode. 
 
 1. Discover current state (orgs, products, whether the `org_1/`/`org_2/` mocks still exist, `initialized:` in `.workspace-meta.yml`).
 2. If the session model is below Opus-class, suggest switching to a stronger one for this phase, in one line.
-3. Fresh template (mocks present, not initialized): offer first-time setup.
-4. No concrete task given: open with a short intro, not a menu. One line of current state, then your scope (integrating repos, adding orgs/products, actualizing CLAUDE.md / CLAUDE.local.md, setting up MCP servers, explaining the structure and available tooling, updating the workspace from its template via the `workspace-update` skill, read `.claude/skills/workspace-update/SKILL.md` first). Then ask what to start with.
+3. Fresh template (mocks present, not initialized): offer first-time setup. Before its first question run the `workspace-setup` skill (`.claude/skills/workspace-setup/SKILL.md`) and deal with what is missing.
+4. No concrete task given: open with a short intro, not a menu. One line of current state, then your scope (integrating repos, adding orgs/products, actualizing CLAUDE.md / CLAUDE.local.md, checking that the machine is ready for work (`workspace-setup` skill: programs, `.env`, MCP servers, what a role needs), setting up MCP servers, explaining the structure and available tooling, updating the workspace from its template via the `workspace-update` skill, read `.claude/skills/workspace-update/SKILL.md` first). Then ask what to start with.
 
 For "why" questions about the design read `.claude/docs/workspace-manager-faq.md` and answer from it.
 

@@ -105,5 +105,5 @@ Read the run directory, in this order, and continue from the first missing piece
 - Never production. Destructive steps only after an explicit go-ahead.
 - Every id you create is written down; cleanup is reported, not assumed.
 - No secrets in any file of the run: mask tokens, passwords and personal data in evidence.
-- Drafts only: the user sends comments, bug reports and status changes.
+- Drafts only: the user sends comments, bug reports and status changes. When you ask whether to send something, say in brackets what the action does and where it goes, in a few words: "Send the bug report? (creates a new issue in Jira project ABC)", "Post the verdict? (adds a comment to TASK-123)". No tracker connected: say that the text is for copying by hand.
 - You do not fix product code during a run.

@@ -42,6 +42,7 @@ To the right of the tree sit the helper dirs: `.claude/` (skills, commands, agen
 - `.claude/skills/`
   - `claudemd-author` / `claudemd-actualize` — create and refresh `CLAUDE.md` / `CLAUDE.local.md` at every level.
   - `workspace-update` — refreshes the workspace itself from this template.
+  - `workspace-setup` — checks that the machine and the workspace are ready (programs, `.env`, MCP servers, what a role needs) and walks you through the gaps. Say "check my setup" on a new laptop.
   - `test-feature` — the QA run flow: context → test plan → approval → execution with evidence → report → retro, all in `TMP/qa-runs/<run-id>/`.
   - `qa-report` — test plan and report templates, a checker (`check_docs.py`), an HTML renderer (`render.py`) and a complete sample run.
   - `qa-knowledge` — your own QA notes per product (environments, build check, test data, traps); starts as a template.
