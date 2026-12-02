@@ -1,0 +1,8 @@
+# TC-01 step 4 · docker exec shop-db psql · 2026-01-15 10:13 UTC
+
+select id, customer_id, plan, amount, promo_code, status from orders where id = 58112;
+
+  id   | customer_id |  plan  | amount | promo_code | status
+-------+-------------+--------+--------+------------+--------
+ 58112 |        7781 | yearly |  80.00 | SAVE20     | paid
+(1 row)

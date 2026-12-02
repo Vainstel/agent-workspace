@@ -1,0 +1,9 @@
+# TC-05 · browser network log and timing · 2026-01-15 10:31 UTC · build 3f9c2ab
+
+10:31:02.110  click "Apply" (code NOPE99)
+10:31:02.140  > POST /api/cart/c-9046/promo {"code":"NOPE99"}
+10:31:05.260  < 422 {"error":"promo_invalid","message":"This code is not valid"}   (3120 ms)
+10:31:05.300  message "This code is not valid" visible under the field
+10:31:05.300  summary: "Total: $100.00", no chip
+
+Repeated 3 times: 3120 ms, 2980 ms, 3210 ms. Known code SAVE20 answers in 140-180 ms.

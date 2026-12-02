@@ -1,0 +1,9 @@
+# TC-03 · 2026-01-15 10:21 UTC · build 3f9c2ab
+
+> DELETE /api/cart/c-9044/promo
+< 200
+< {"id":"c-9044","discount":"0.00","total":"100.00"}
+
+> GET /api/cart/c-9044
+< 200
+< {"id":"c-9044","plan":"yearly","total":"100.00"}

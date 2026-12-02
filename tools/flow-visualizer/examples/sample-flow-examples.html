@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sample purchase flow — request / response examples</title>
+<style>
+body{margin:0;font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1d1d1f;background:#fff;display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+nav{border-right:1px solid #ddd;padding:16px;position:sticky;top:0;height:100vh;overflow:auto;background:#fafafa}
+nav h1{font-size:14px;margin:0 0 12px} nav ol{padding-left:18px;margin:0} nav li{margin:0 0 8px} nav a{color:#1a5fb4;text-decoration:none} nav code{font-size:11px;color:#666}
+main{padding:16px 32px 64px;max-width:1100px}
+section{border-top:1px solid #ddd;padding:16px 0 8px;scroll-margin-top:12px} section:target{background:#fffbe6}
+h2{font-size:16px;margin:0 0 6px} h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#666;margin:14px 0 4px}
+p.call code{font-size:12px} pre{background:#f6f6f6;border:1px solid #ddd;border-radius:6px;padding:10px 12px;font:12px/1.4 Menlo,Consolas,monospace;overflow:auto;white-space:pre-wrap;word-break:break-word}
+p.top{text-align:right;font-size:12px} p.top a{color:#666;text-decoration:none} .note{color:#666;font-size:12px}
+</style></head><body>
+<nav><h1 id="top">Sample purchase flow — examples</h1><p class="note">Companion to sample-flow.drawio. as of 2026-10-16 (ticket TASK-123). Red = gap today, green = planned change, black = blocker. Dashed = async. Generated from the flow model: edit the model, not this file. Values are illustrative; shapes come from the code. <b>(approx)</b> = not read field by field. Generated — edit the flow model, not this file.</p><ol><li><a href="#web.plans.call1.examples">1.1 Show plans</a><br><code>GET /api/plans?shop={shopId}</code></li><li><a href="#web.pay.call1.examples">2.1 Pay</a><br><code>POST /api/orders  {planId}</code></li><li><a href="#api.order.b.call1.examples">2.2.2 Provider session</a><br><code>POST https://psp.example/v1/sessions</code></li><li><a href="#api.order.b.call2.examples">2.2.2 Provider session</a><br><code>POST https://psp.example/v1/schedules  (planned)</code></li></ol></nav>
+<main><section id="web.plans.call1.examples"><h2>1.1 Show plans</h2><p class="call"><code>GET /api/plans?shop={shopId}</code></p><h3>Request</h3><pre>GET /api/plans?shop=SHOP1
+Authorization: Bearer &lt;user token&gt;
+</pre><h3>Response</h3><pre>{ &quot;plans&quot;: [ { &quot;id&quot;: &quot;PLAN_M&quot;, &quot;name&quot;: &quot;Monthly&quot;, &quot;amount&quot;: 9.99, &quot;currency&quot;: &quot;EUR&quot;,
+               &quot;type&quot;: &quot;simple&quot; } ] }
+</pre><p class="top"><a href="#top">↑ top</a></p></section><section id="web.pay.call1.examples"><h2>2.1 Pay</h2><p class="call"><code>POST /api/orders  {planId}</code></p><h3>Request</h3><pre>POST /api/orders
+{ &quot;planId&quot;: &quot;PLAN_M&quot; }
+</pre><h3>Response</h3><pre>{ &quot;orderId&quot;: &quot;ORD1&quot;, &quot;clientSecret&quot;: &quot;cs_...&quot; }
+</pre><p class="top"><a href="#top">↑ top</a></p></section><section id="api.order.b.call1.examples"><h2>2.2.2 Provider session</h2><p class="call"><code>POST https://psp.example/v1/sessions</code></p><h3>Request</h3><pre>POST https://psp.example/v1/sessions
+{ &quot;amount&quot;: 999, &quot;currency&quot;: &quot;eur&quot;, &quot;customer&quot;: &quot;cus_1&quot; }
+</pre><h3>Response</h3><pre>{ &quot;id&quot;: &quot;ses_1&quot;, &quot;client_secret&quot;: &quot;cs_...&quot; }
+</pre><p class="top"><a href="#top">↑ top</a></p></section><section id="api.order.b.call2.examples"><h2>2.2.2 Provider session</h2><p class="call"><code>POST https://psp.example/v1/schedules  (planned)</code></p><h3>Request</h3><pre>POST https://psp.example/v1/schedules
+{ &quot;session&quot;: &quot;ses_1&quot;, &quot;phases&quot;: [ { &quot;amount&quot;: 999, &quot;months&quot;: 3 }, { &quot;amount&quot;: 1499 } ] }
+</pre><h3>Response</h3><pre>{ &quot;id&quot;: &quot;sch_1&quot; }  (proposed shape)
+</pre><p class="top"><a href="#top">↑ top</a></p></section></main></body></html>

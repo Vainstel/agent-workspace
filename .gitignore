@@ -6,6 +6,9 @@ org_1/**
 !org_1/CLAUDE.md
 !org_1/*/
 !org_1/*/CLAUDE.md
+# mock: repo-level files are tracked here only to show the shape — a real repo keeps its CLAUDE.md in its own git
+!org_1/*/*/
+!org_1/*/*/CLAUDE.md
 
 org_2/**
 !org_2/CLAUDE.md
@@ -17,24 +20,37 @@ private/**
 !private/*/
 !private/*/CLAUDE.md
 
-# If a product dir is itself a git repo (multi-repo composite), ignore it fully instead:
+# A repo that sits directly under an org or is its own git repo: ignore it fully, its CLAUDE.md lives in that repo
+# <org>/<standalone-repo>/
+# A product dir that is itself a git repo (multi-repo composite): same
 # <org>/<composite-product-repo>/
 
 # ── Scratch / personal (never tracked) ─────────────────────────
+# meetings/ holds internal transcripts and summaries — only the skeleton is tracked
+meetings/*
+!meetings/.gitkeep
+!meetings/transcriptions/
+meetings/transcriptions/*
+!meetings/transcriptions/.gitkeep
 TMP/*
 !TMP/.gitkeep
 !TMP/workspace-structure.png
 archive/*
 !archive/.gitkeep
 
-# workflow/ is personal operator notes — track only the empty skeleton
+# workflow/ is personal task logs and notes — track only the skeleton and the example
 workflow/**
 !workflow/CLAUDE.md
 !workflow/*/
 !workflow/*/.gitkeep
+!workflow/task/TASK-123/
+!workflow/task/TASK-123/**
 
 # ── Local config ───────────────────────────────────────────────
-# .mcp.json IS tracked — prefer ${ENV_VAR} references for tokens (literals OK only while the repo stays private)
+# .mcp.json IS tracked — tokens go to .env as ${ENV_VAR} (template: .env.example); load with tools/env.sh
+.env
+.env.*
+!.env.example
 .claude/settings.local.json
 CLAUDE.local.md
 **/CLAUDE.local.md
@@ -43,11 +59,6 @@ CLAUDE.local.md
 .DS_Store
 .idea/
 *.iml
-
-# ── Template mocks — DELETE this whole section together with org_1/ and org_2/ ──
-# Ships the repo-level mock skeletons with the template (real repo contents are never tracked).
-!org_1/product_1/*/
-!org_1/product_1/*/CLAUDE.md
-# Example per-task note (workflow/task/<TICKET>/ convention) — delete with the other mocks
-!workflow/task/TASK-123/
-!workflow/task/TASK-123/TASK-123.md
+.playwright-mcp/
+__pycache__/
+*.pyc

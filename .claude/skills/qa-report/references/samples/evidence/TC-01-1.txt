@@ -1,0 +1,17 @@
+# TC-01 step 1-3 · stage.shop.example · 2026-01-15 10:12 UTC · build 3f9c2ab
+
+> POST /api/cart
+> Authorization: Bearer <masked>
+> {"plan":"yearly"}
+< 201
+< {"id":"c-9041","plan":"yearly","total":"100.00"}
+
+> POST /api/cart/c-9041/promo
+> {"code":"SAVE20"}
+< 200
+< {"id":"c-9041","promo_code":"SAVE20","discount":"20.00","total":"80.00"}
+
+> POST /api/orders
+> {"cart_id":"c-9041"}
+< 201
+< {"id":58112,"amount":"80.00","status":"paid"}

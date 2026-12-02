@@ -63,6 +63,7 @@ Rules:
 - **Repo level only.** An existing repo `CLAUDE.md` is NOT required: the team file needs team involvement (an MR, buy-in) and may not exist or be addable at all, while `CLAUDE.local.md` is maintained personally, no MRs — so at repo level the local file is the one to create by default, and if `CLAUDE.md` is missing, *ask* the user whether they want to add it to the repo. When both exist, local complements the team file, never replaces it; shared-worthy facts you discover belong in the team file (propose them), not buried here. (Repo level only — the workspace/org/product levels are personal anyway and stay as described above.)
 - **Never tracked by git.** Before writing it, make sure that repo's own `.gitignore` covers `CLAUDE.local.md`; add the entry if missing.
 - **No volatile content.** No TODOs, task statuses, current-work paths — that churns too fast to keep actualized. Same durable-facts bar as any CLAUDE.md.
+- **The team file is not yours to fix.** In repos where the user is not on the owning team, the team `CLAUDE.md`/`AGENTS.md` is left untouched even when stale. Record the correction in `CLAUDE.local.md` instead, one line: "`CLAUDE.md` says X — outdated, actually Y".
 - Same format: H1 + date stamp, short sections, size far under the ceiling.
 
 ## Exception: single-repo project directly under an org
@@ -80,6 +81,8 @@ A standalone mono-project may sit directly under an org with **no product layer*
 7. **Verify, don't transcribe.** Read the actual code/repo; don't copy possibly-stale external docs. For multi-repo products, dispatch parallel research subagents (one per repo), then write the files yourself.
 8. **Never blindly overwrite.** Read the existing file first — preserve the user's manual edits.
 9. **"Read before working" reminder.** Each org/product file should remind agents to read the `CLAUDE.md` (+ `CLAUDE.local.md`) of every lower level a task touches.
+10. **No people, no task state.** Never list team members, who owns or works on what, or which features/tickets are in progress or done — the agent learns that from the issue tracker or the team chat when it matters, and in a context file it is dead weight that rots in weeks. Role-level facts ("ask in `#channel`", "release manager approves") are fine; names are not.
+11. **Responsibility over implementation.** Say what a repo/service is responsible for, which business functions live there and how it talks to other services. Don't cite class/file/package names or walk through implementation — code is the source of truth and the agent reads it. One to three general architectural facts that speed up orientation are the ceiling. Deep project context lives in the repo's own docs and the team's knowledge base; the context file is a short entry point, not an encyclopedia.
 
 ## Date stamp (required)
 
@@ -95,7 +98,7 @@ Set to today when authoring. It's the baseline that makes future actualization c
 
 1. Identify the level(s) from the path (watch for the single-repo-under-org exception).
 2. Read the neighbor CLAUDE.md files (above + below) and any existing target file.
-3. Check the org's knowledge sources (MCP: Confluence/wiki) — a **mandatory part of authoring**, not a nice-to-have: search the relevant spaces/pages for anything useful (architecture, ownership, processes, ADRs) before writing. If no such MCP is connected, offer the user to activate/add one before you proceed — verified external docs make the result noticeably better; if they decline, continue with repo/code only.
+3. If the org has a shared memory / knowledge-hub MCP, search it by repo/product name and key terms first; what it already covers gets a pointer, not a rehash. Then check the org's knowledge sources (MCP: Confluence/wiki) — a **mandatory part of authoring**, not a nice-to-have: search the relevant spaces/pages for anything useful (architecture, ownership, processes, ADRs) before writing. If no such MCP is connected, offer the user to activate/add one before you proceed — verified external docs make the result noticeably better; if they decline, continue with repo/code only.
 4. Investigate the real repo/code — parallel subagents for multi-repo.
 5. Write only level-appropriate sections; push other detail to its proper level.
 6. Add the date stamp (today).

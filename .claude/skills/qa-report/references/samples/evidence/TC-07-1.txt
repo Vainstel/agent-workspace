@@ -1,0 +1,11 @@
+# TC-07 · 2026-01-15 10:58 UTC · build 3f9c2ab
+
+> POST /api/cart/c-9052/promo
+> {"code":"SAVE20"}
+< 200
+< {"id":"c-9052","plan":"monthly","promo_code":"SAVE20","discount":"2.00","total":"8.00"}
+
+> POST /api/orders
+> {"cart_id":"c-9052"}
+< 201
+< {"id":58121,"amount":"8.00","status":"paid"}

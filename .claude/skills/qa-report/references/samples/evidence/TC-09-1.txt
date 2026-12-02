@@ -1,0 +1,7 @@
+# TC-09 · 2026-01-15 11:10 UTC
+
+> GET /mail/api/messages   (mail catcher of the stand)
+< 502 Bad Gateway
+
+docker ps on the stand: container "shop-mailcatcher" is in state "Restarting (1)".
+Tried again at 11:25 and 11:40 UTC: the same 502.

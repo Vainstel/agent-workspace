@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Plan — TASK-123-20260115-1 (Promo code on the yearly plan)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1c2330;--muted:#5d6878;--line:#dde1e7;--code:#eef0f4;--link:#1d5fc4;
+--pass:#1a7f4b;--pass-bg:#e3f4ea;--fail:#b3261e;--fail-bg:#fbe6e4;--notes:#8a5a00;--notes-bg:#fbf0d3;
+--blocked:#6b3fa0;--blocked-bg:#eee6f8;--skipped:#5d6878;--skipped-bg:#e9ecf0}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1c2027;--text:#e4e7ec;--muted:#9aa4b2;--line:#2e343e;
+--code:#262b34;--link:#7fb0ff;--pass:#6fd39b;--pass-bg:#173626;--fail:#ff8f86;--fail-bg:#40201d;--notes:#f0c060;
+--notes-bg:#3a2f12;--blocked:#c4a2f0;--blocked-bg:#2c2140;--skipped:#9aa4b2;--skipped-bg:#272c35}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px;line-height:1.25;margin:0 0 12px}
+h2{font-size:19px;margin:32px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:20px 0 8px}h4{font-size:15px;margin:16px 0 6px}h5,h6{font-size:14px;margin:14px 0 6px}
+p{margin:8px 0}ul,ol{margin:6px 0;padding-left:24px}li{margin:3px 0}
+a{color:var(--link)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code);padding:12px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+blockquote{margin:8px 0;padding:2px 12px;border-left:3px solid var(--line);color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;margin:10px 0}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}th{background:var(--code)}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.shot{display:inline-block;margin:6px 8px 2px 0;vertical-align:top;font-size:12px;color:var(--muted)}
+.shot img{display:block;margin-bottom:2px}
+.missing{color:var(--fail);font-style:italic}
+nav{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:16px 0}
+nav ul{list-style:none;padding-left:0;margin:4px 0}nav ul ul{padding-left:18px;font-size:13px}
+nav .tools{float:right;font-size:13px}nav button{font:inherit;color:var(--link);background:none;border:0;cursor:pointer;padding:0 0 0 10px}
+.banner{border-radius:8px;padding:14px 18px;margin:16px 0;border:1px solid currentColor}
+.banner h2{margin:0 0 4px;padding:0;border:0;font-size:21px;color:inherit}.banner p{color:var(--text)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-left:6px;white-space:nowrap}
+.pass{color:var(--pass);background:var(--pass-bg)}.fail{color:var(--fail);background:var(--fail-bg)}
+.notes{color:var(--notes);background:var(--notes-bg)}.blocked{color:var(--blocked);background:var(--blocked-bg)}
+.skipped,.prio{color:var(--skipped);background:var(--skipped-bg)}
+.counter{font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
+details.case{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:0 14px}
+details.case[open]{padding-bottom:10px}
+details.case>summary{cursor:pointer;padding:10px 0;font-weight:600}
+details.case.r-fail{border-left:4px solid var(--fail)}details.case.r-blocked{border-left:4px solid var(--blocked)}
+details.case.r-notes{border-left:4px solid var(--notes)}details.case.r-pass{border-left:4px solid var(--pass)}
+.cid{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);margin-right:6px}
+footer{margin-top:40px;font-size:12px;color:var(--muted)}
+@media (max-width:600px){main{padding:16px 16px 48px}nav .tools{float:none}}
+</style>
+<script>function tg(o){document.querySelectorAll('details.case').forEach(function(d){d.open=o})}</script>
+</head>
+<body>
+<main><h1>Test Plan — TASK-123-20260115-1 (Promo code on the yearly plan)</h1>
+<ul>
+<li><strong>Ticket:</strong> TASK-123</li>
+<li><strong>MR:</strong> shop-web!42</li>
+<li><strong>Author:</strong> QA agent, reviewed by the tester</li>
+<li><strong>Date:</strong> 2026-01-15</li>
+<li><strong>Build under test:</strong> commit <code>3f9c2ab</code> on <code>stage.shop.example</code></li>
+</ul>
+<nav><span class="tools"><button onclick="tg(true)">expand all</button><button onclick="tg(false)">collapse all</button></span><strong>Contents</strong><ul><li><a href="#feature-under-test">Feature under test</a></li><li><a href="#test-environment">Test environment</a></li><li><a href="#common-preconditions">Common preconditions</a></li><li><a href="#applying-a-code">Applying a code</a><ul><li><a href="#tc-01">TC-01</a> Valid code on the yearly plan reduces the total and the order</li><li><a href="#tc-02">TC-02</a> Checkout page shows the reduced total after &quot;Apply&quot;</li><li><a href="#tc-03">TC-03</a> Removing the code restores the full price</li></ul></li><li><a href="#rejected-codes">Rejected codes</a><ul><li><a href="#tc-04">TC-04</a> Expired code is rejected and the total stays</li><li><a href="#tc-05">TC-05</a> Unknown code is rejected</li><li><a href="#tc-06">TC-06</a> Second use of the same code by the same customer is rejected</li></ul></li><li><a href="#regression-monthly-plan-and-totals">Regression: monthly plan and totals</a><ul><li><a href="#tc-07">TC-07</a> Monthly plan with the same code still gets the discount</li><li><a href="#tc-08">TC-08</a> Yearly total is rounded to cents with a 15% code</li></ul></li><li><a href="#notifications">Notifications</a><ul><li><a href="#tc-09">TC-09</a> Confirmation email shows the reduced amount</li></ul></li><li><a href="#out-of-scope">Out of scope</a></li><li><a href="#covered-by-automation">Covered by automation</a></li><li><a href="#sources">Sources</a></li><li><a href="#open-questions">Open questions</a></li></ul></nav>
+<h2 id="feature-under-test">Feature under test</h2>
+<p>A customer can apply a percentage promo code to the yearly plan. Before the change such codes worked only on the monthly plan.</p>
+<ul>
+<li><strong>AC-1:</strong> A valid percentage code applied to the yearly plan reduces the total by the code&#x27;s percentage, and the order is created with the reduced amount.</li>
+<li><strong>AC-2:</strong> The monthly plan keeps working with promo codes as before.</li>
+<li><strong>AC-3:</strong> An expired or unknown code is rejected with the message &quot;This code is not valid&quot;, and the total does not change.</li>
+<li><strong>AC-4:</strong> A code can be used once per customer. A second use is rejected with &quot;You have already used this code&quot;.</li>
+<li><strong>AC-5:</strong> Removing an applied code restores the full price.</li>
+<li><strong>AC-6:</strong> The confirmation email shows the reduced amount.</li>
+</ul>
+<h2 id="test-environment">Test environment</h2>
+<ul>
+<li>Shared test stand <code>stage.shop.example</code>, API under <code>/api</code>, payment provider in sandbox mode.</li>
+<li>Database read access through the stand&#x27;s Docker container <code>shop-db</code>.</li>
+<li>Mail catcher of the stand for outgoing email.</li>
+</ul>
+<h2 id="common-preconditions">Common preconditions</h2>
+<ul>
+<li><code>GET /api/version</code> returns commit <code>3f9c2ab</code>.</li>
+<li>Plans: &quot;Monthly, $10.00&quot; and &quot;Yearly, $100.00&quot;.</li>
+<li>Codes: <code>SAVE20</code> (20%, active), <code>SAVE15</code> (15%, active), <code>OLD10</code> (10%, expired).</li>
+<li>A fresh customer per case unless the case says otherwise.</li>
+</ul>
+<h2 id="applying-a-code">Applying a code</h2>
+
+<details class="case" id="tc-01" open><summary><span class="cid">TC-01</span>Valid code on the yearly plan reduces the total and the order<span class="badge prio">P1</span></summary>
+<ul>
+<li><strong>Priority:</strong> P1</li>
+<li><strong>Covers:</strong> AC-1</li>
+<li><strong>Tags:</strong> happy-path, api, db</li>
+<li><strong>Preconditions:</strong> customer <code>qa+promo1@example.com</code> with no orders</li>
+</ul>
+<ol>
+<li><code>POST /api/cart</code> with plan <code>yearly</code> → 201, total <code>100.00</code></li>
+<li><code>POST /api/cart/{id}/promo</code> with code <code>SAVE20</code> → 200, discount <code>20.00</code>, total <code>80.00</code></li>
+<li><code>POST /api/orders</code> for the cart → 201, order amount <code>80.00</code></li>
+<li>Read the order row in table <code>orders</code> → <code>amount = 80.00</code>, <code>promo_code = SAVE20</code>, <code>plan = yearly</code></li>
+</ol>
+</details>
+<details class="case" id="tc-02" open><summary><span class="cid">TC-02</span>Checkout page shows the reduced total after &quot;Apply&quot;<span class="badge prio">P1</span></summary>
+<ul>
+<li><strong>Priority:</strong> P1</li>
+<li><strong>Covers:</strong> AC-1</li>
+<li><strong>Tags:</strong> ui</li>
+<li><strong>Preconditions:</strong> logged in as <code>qa+promo1@example.com</code>, checkout page open with the yearly plan</li>
+</ul>
+<ol>
+<li>Enter <code>SAVE20</code> into &quot;Promo code&quot; and press &quot;Apply&quot; → the chip <code>SAVE20</code> appears next to the plan name</li>
+<li>Look at the summary block → &quot;Total: $80.00&quot;, the old price is struck through</li>
+<li>Reload the page → the code and the total <code>$80.00</code> stay</li>
+</ol>
+</details>
+<details class="case" id="tc-03" open><summary><span class="cid">TC-03</span>Removing the code restores the full price<span class="badge prio">P2</span></summary>
+<ul>
+<li><strong>Priority:</strong> P2</li>
+<li><strong>Covers:</strong> AC-5</li>
+<li><strong>Tags:</strong> api</li>
+<li><strong>Preconditions:</strong> a cart with the yearly plan and <code>SAVE20</code> applied</li>
+</ul>
+<ol>
+<li><code>DELETE /api/cart/{id}/promo</code> → 200, discount <code>0.00</code>, total <code>100.00</code></li>
+<li><code>GET /api/cart/{id}</code> → no <code>promo_code</code> field, total <code>100.00</code></li>
+</ol>
+</details>
+<h2 id="rejected-codes">Rejected codes</h2>
+
+<details class="case" id="tc-04" open><summary><span class="cid">TC-04</span>Expired code is rejected and the total stays<span class="badge prio">P1</span></summary>
+<ul>
+<li><strong>Priority:</strong> P1</li>
+<li><strong>Covers:</strong> AC-3</li>
+<li><strong>Tags:</strong> negative, api</li>
+<li><strong>Preconditions:</strong> a cart with the yearly plan, no code applied</li>
+</ul>
+<ol>
+<li><code>POST /api/cart/{id}/promo</code> with code <code>OLD10</code> → 422, error code <code>promo_invalid</code>, message &quot;This code is not valid&quot;</li>
+<li><code>GET /api/cart/{id}</code> → total <code>100.00</code>, no <code>promo_code</code> field</li>
+</ol>
+</details>
+<details class="case" id="tc-05" open><summary><span class="cid">TC-05</span>Unknown code is rejected<span class="badge prio">P2</span></summary>
+<ul>
+<li><strong>Priority:</strong> P2</li>
+<li><strong>Covers:</strong> AC-3</li>
+<li><strong>Tags:</strong> negative, ui</li>
+<li><strong>Preconditions:</strong> checkout page open with the yearly plan</li>
+</ul>
+<ol>
+<li>Enter <code>NOPE99</code> and press &quot;Apply&quot; → the message &quot;This code is not valid&quot; appears under the field within 1 second</li>
+<li>Look at the summary block → &quot;Total: $100.00&quot;, no chip</li>
+</ol>
+</details>
+<details class="case" id="tc-06" open><summary><span class="cid">TC-06</span>Second use of the same code by the same customer is rejected<span class="badge prio">P2</span></summary>
+<ul>
+<li><strong>Priority:</strong> P2</li>
+<li><strong>Covers:</strong> AC-4</li>
+<li><strong>Tags:</strong> negative, api, db</li>
+<li><strong>Preconditions:</strong> customer <code>qa+promo2@example.com</code> has one order with <code>SAVE20</code></li>
+</ul>
+<ol>
+<li><code>POST /api/cart</code> with plan <code>yearly</code> → 201, total <code>100.00</code></li>
+<li><code>POST /api/cart/{id}/promo</code> with code <code>SAVE20</code> → 422, error code <code>promo_already_used</code>, message &quot;You have already used this code&quot;</li>
+<li><code>GET /api/cart/{id}</code> → total <code>100.00</code>, no <code>promo_code</code> field</li>
+</ol>
+</details>
+<h2 id="regression-monthly-plan-and-totals">Regression: monthly plan and totals</h2>
+
+<details class="case" id="tc-07" open><summary><span class="cid">TC-07</span>Monthly plan with the same code still gets the discount<span class="badge prio">P1</span></summary>
+<ul>
+<li><strong>Priority:</strong> P1</li>
+<li><strong>Covers:</strong> AC-2, regression</li>
+<li><strong>Tags:</strong> api</li>
+<li><strong>Preconditions:</strong> a fresh customer, a cart with the monthly plan</li>
+</ul>
+<ol>
+<li><code>POST /api/cart/{id}/promo</code> with code <code>SAVE20</code> → 200, discount <code>2.00</code>, total <code>8.00</code></li>
+<li><code>POST /api/orders</code> for the cart → 201, order amount <code>8.00</code></li>
+</ol>
+</details>
+<details class="case" id="tc-08" open><summary><span class="cid">TC-08</span>Yearly total is rounded to cents with a 15% code<span class="badge prio">P3</span></summary>
+<ul>
+<li><strong>Priority:</strong> P3</li>
+<li><strong>Covers:</strong> regression</li>
+<li><strong>Tags:</strong> boundary, api</li>
+<li><strong>Preconditions:</strong> the yearly plan price set to <code>99.99</code> on a private copy of the plan</li>
+</ul>
+<ol>
+<li><code>POST /api/cart/{id}/promo</code> with code <code>SAVE15</code> → 200, discount <code>15.00</code>, total <code>84.99</code></li>
+</ol>
+</details>
+<h2 id="notifications">Notifications</h2>
+
+<details class="case" id="tc-09" open><summary><span class="cid">TC-09</span>Confirmation email shows the reduced amount<span class="badge prio">P2</span></summary>
+<ul>
+<li><strong>Priority:</strong> P2</li>
+<li><strong>Covers:</strong> AC-6</li>
+<li><strong>Tags:</strong> email</li>
+<li><strong>Preconditions:</strong> order from TC-01 exists, the mail catcher is reachable</li>
+</ul>
+<ol>
+<li>Open the mail catcher and find the email for the order from TC-01 → the email exists, subject &quot;Your order&quot;</li>
+<li>Read the amount line → &quot;Total paid: $80.00&quot;, code <code>SAVE20</code> is named</li>
+</ol>
+</details>
+<h2 id="out-of-scope">Out of scope</h2>
+<ul>
+<li>Fixed-amount codes on the yearly plan: not touched by the diff, the ticket is silent (see Open questions).</li>
+<li>The real charge at the payment provider: the stand uses the sandbox, only the order amount is checked.</li>
+<li>Load and performance of the promo endpoint.</li>
+</ul>
+<h2 id="covered-by-automation">Covered by automation</h2>
+<ul>
+<li><code>tests/pricing/test_promo_percent.py</code> — percentage calculation for the monthly plan, 6 cases. The yearly plan was added to the parameters in this MR.</li>
+<li><code>e2e/checkout_promo.spec.ts</code> — apply and remove a code on the monthly plan in a browser.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Ticket TASK-123: description, acceptance criteria, 4 comments.</li>
+<li>MR shop-web!42: diff of <code>PriceCalculator</code>, <code>PromoService</code>, <code>checkout/summary</code> component.</li>
+<li><code>context.md</code> of this run.</li>
+</ul>
+<h2 id="open-questions">Open questions</h2>
+<ul>
+<li>Should fixed-amount codes work on the yearly plan? Asked the product owner, no answer yet. Does not stop the run.</li>
+</ul>
+<footer>Rendered from <code>testplan.md</code>. The Markdown file is the source: edit it and render again.</footer></main>
+</body>
+</html>

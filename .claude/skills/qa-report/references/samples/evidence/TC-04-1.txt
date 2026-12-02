@@ -1,0 +1,10 @@
+# TC-04 · 2026-01-15 10:25 UTC · build 3f9c2ab
+
+> POST /api/cart/c-9045/promo
+> {"code":"OLD10"}
+< 422
+< {"error":"promo_invalid","message":"This code is not valid"}
+
+> GET /api/cart/c-9045
+< 200
+< {"id":"c-9045","plan":"yearly","total":"100.00"}

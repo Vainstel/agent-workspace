@@ -1,0 +1,6 @@
+# TC-08 · 2026-01-15 11:04 UTC · build 3f9c2ab · plan copy "yearly-qa" price 99.99
+
+> POST /api/cart/c-9053/promo
+> {"code":"SAVE15"}
+< 200
+< {"id":"c-9053","plan":"yearly-qa","promo_code":"SAVE15","discount":"15.00","total":"84.99"}

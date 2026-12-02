@@ -1,0 +1,9 @@
+# TC-06 · application log, container shop-api · 2026-01-15 10:40 UTC
+
+10:40:11.502 INFO  PromoService   check usage code=SAVE20 customer=7782
+10:40:11.509 DEBUG PromoService   query: orders where customer_id=7782 and promo_code='SAVE20' and status='paid' -> 0 rows
+10:40:11.510 INFO  PromoService   code SAVE20 accepted for cart c-9050
+
+# Same check on the base branch build a41d7e0 (stand "stage-main"), same data shape:
+10:52:40.118 DEBUG PromoService   query: orders where customer_id=7790 and promo_code='SAVE20' and status in ('paid','pending') -> 1 rows
+10:52:40.119 INFO  PromoService   code SAVE20 rejected: promo_already_used

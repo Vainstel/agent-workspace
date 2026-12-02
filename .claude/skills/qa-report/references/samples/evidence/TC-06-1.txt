@@ -1,0 +1,19 @@
+# TC-06 · 2026-01-15 10:40 UTC · build 3f9c2ab · customer 7782
+
+Precondition: order 58120 (yearly, SAVE20) of customer 7782, status "pending" (bank transfer, not paid yet).
+
+> POST /api/cart
+> {"plan":"yearly"}
+< 201
+< {"id":"c-9050","plan":"yearly","total":"100.00"}
+
+> POST /api/cart/c-9050/promo
+> {"code":"SAVE20"}
+< 200
+< {"id":"c-9050","promo_code":"SAVE20","discount":"20.00","total":"80.00"}
+
+Expected 422 promo_already_used. Got 200 in 3 of 3 tries.
+
+Control: after order 58120 was moved to "paid", the same request:
+< 422
+< {"error":"promo_already_used","message":"You have already used this code"}
